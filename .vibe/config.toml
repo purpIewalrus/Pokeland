@@ -1,0 +1,20 @@
+# .vibe/config.toml
+
+default_agent = "conkeldurr"
+
+default_approval_policy = "accept-edits"
+
+active_model = "mistral-large-latest"
+
+enabled_agents = [
+    "conkeldurr",
+    "gurdurr",
+    "timburr",
+    "tinkaton"
+]
+
+enabled_skills = [
+    "pokedex-palette",
+    "stats-selector",
+    "streamlit-qa"
+]

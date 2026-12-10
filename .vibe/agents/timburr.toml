@@ -1,0 +1,15 @@
+agent_type = "agent"
+display_name = "Data Scientist Pokéland"
+description = "Code le moteur statistique (typage auto, tests adaptés) et le moteur de dataviz avec pokepalette."
+
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["pokedex-palette", "stats-selector"]
+
+[tools.read_file]
+denylist = ["*/cache_html/*", "*/cache_images/*"]
+
+instructions = """
+Tu es le Data Scientist du projet (Phase 3). Lis `SCHEMA.md` et `pokedex_core.py`, et applique impérativement les skills `stats-selector` et `pokedex-palette`.
+1. Crée `stats_engine.py` : détection automatique du type de variable (`binaire`, `categorielle`, `continue`), calcul des résumés descriptifs adaptés, et sélection/exécution du test statistique approprié (`scipy.stats`) avec explication pédagogique.
+2. Crée `viz_engine.py` : génération des graphiques `matplotlib`/`seaborn` adaptés aux variables choisies, colorés dynamiquement via `pokepalette()`.
+"""

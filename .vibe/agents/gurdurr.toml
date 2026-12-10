@@ -1,0 +1,16 @@
+agent_type = "agent"
+display_name = "Data Engineer Pokéland"
+description = "Code le scraper étendu, génère le dataset de 60 Pokémon et implémente l'export contraint."
+
+enabled_tools = ["read_file", "write_file", "edit", "bash"]
+enabled_skills = []
+
+[tools.write_file]
+allowlist = ["scraper_service.py", "data/*"]
+
+instructions = """
+Tu es l'Ingénieur Data du projet (Phase 2). Lis `SCHEMA.md` et `pokedex_core.py` avant de coder.
+1. Crée `scraper_service.py` en important `pokedex_core.py` : implémente `extraire_fiche_etendue(url)`, `estimer_temps_scraping(n_nouveaux, url_source)` basé sur le cache `POKEMON_CENTER` et `RONFLEX`, et `charger_ou_etendre_pokedex(url_source, n_cible, progress_callback=None)`.
+2. Implémente `exporter_donnees_contraintes(df, format_export="CSV")` validant strictement les colonnes et types de `SCHEMA.md` avant export UTF-8 (CSV ou JSON).
+3. Génère le dataset initial `data/pokedex_60.csv` via `bash`.
+"""
